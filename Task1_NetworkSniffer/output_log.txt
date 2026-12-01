@@ -1,0 +1,87 @@
+ === UDP Sniffer (port 53) === (run 'nslookup github.com' in another window)
+[09:15:55] UDP 192.168.1.4:65520 -> 192.168.1.1:53
+Length: 44 bytes | ttl=128 size: 78 bytes
+DNS : query for [redacted-domain].
+[09:15:55] UDP 192.168.1.4:55430 -> 192.168.1.1:53
+Length: 44 bytes | ttl=128 size: 78 bytes
+DNS : query for [redacted-domain].
+[09:15:55] UDP 192.168.1.4:51526 -> 192.168.1.1:53
+Length: 44 bytes | ttl=128 size: 78 bytes
+DNS : query for [redacted-domain].
+[09:15:55] UDP 192.168.1.1:53 -> 192.168.1.4:65520
+Length: 168 bytes | ttl=64 size: 202 bytes
+DNS : response for [redacted-domain]. (2 answers)
+[09:15:55] UDP 192.168.1.1:53 -> 192.168.1.4:55430
+Length: 151 bytes | ttl=64 size: 185 bytes
+DNS : response for [redacted-domain]. (3 answers)
+[09:15:55] UDP 192.168.1.1:53 -> 192.168.1.4:51526
+Length: 127 bytes | ttl=64 size: 161 bytes
+DNS : response for [redacted-domain]. (3 answers)
+[09:15:55] UDP 192.168.1.4:52146 -> 192.168.1.1:53
+Length: 42 bytes | ttl=128 size: 76 bytes
+DNS : query for [redacted-domain].
+[09:15:55] UDP 192.168.1.4:50161 -> 192.168.1.1:53
+length: 42 bytes | ttl=128 | size: 76 bytes
+DNS : query for [redacted-domain].
+[09:15:55] UDP 192.168.1.4:52659 -> 192.168.1.1:53
+Length: 42 bytes | ttl=128 | size: 76 bytes
+DNS : query for [redacted-domain].
+[09:15:55] UDP 192.168.1.1:53 -> 192.168.1.4:52659
+Length: 74 bytes | ttl=64 size: 108 bytes
+DNS : response for [redacted-domain]. (2 answers)
+Capture complete ---
+
+
+
+=== TCP Sniffer (port 80) === (run 'curl http://neverssl.com' in another window)
+[09:18:16] TCP 192.168.1.4:54175 -> 158.247.7.204:80
+flags: SYN | seq=1774857865 ack=0
+ttl : 128 size: 66 bytes
+[09:18:16] TCP 158.247.7.204:80 -> 192.168.1.4:54175
+flags: SYN+ACK | seq=2901692725 ack=1774857866
+ttl : 115 size: 62 bytes
+[09:18:16] TCP 192.168.1.4:54175 -> 158.247.7.204:80
+flags: ACK seq=1774857866 ack=2901692726
+ttl : 128 size: 54 bytes
+[09:18:16] TCP 192.168.1.4:54175 -> 158.247.7.204:80
+flags: PSH+ACK | seq=1774857866 ack=2901692726
+ttl : 128 size: 301 bytes
+data: GET /settings.php?username=. . .&pass=. . . 
+[09:18:16] TCP 158.247.7.204:80 -> 192.168.1.4:54175
+flags: FIN+ACK | seq=2901693135 ack=1774858113
+ttl: 242 size: 54 bytes
+[09:18:16] TCP 192.168.1.4:54175 -> 158.247.7.204:80
+flags: ACK seq=1774858113 ack=2901692726
+ttl: 128 size: 54 bytes
+[09:18:16] TCP 158.247.7.204:80 -> 192.168.1.4:54175
+flags: PSH+ACK | seq=2901692726 ack=1774858113
+ttl: 242 size: 463 bytes
+data: HTTP/1.1 200 OK.. Server: nginx..Content-Type: text/html; charset=UTF-8
+[09:18:16] TCP 192.168.1.4:54175 -> 158.247.7.204:80
+flags: ACK | seq=1774858113 ack=2901693136
+ttl : 128 size: 54 bytes
+[09:18:16] TCP 192.168.1.4:54175 -> 158.247.7.204:80
+flags: FIN+ACK | seq=1774858113 ack=2901693136
+ttl : 128 size: 54 bytes
+[09:18:16] TCP 192.168.1.4:54176 -> 158.247.7.204:80
+flags: SYN seq=2317453931 ack=0
+ttl : 128 size: 66 bytes
+Capture complete
+
+
+
+= ARP Sniffer (run 'arp-d*' then 'ping -4 192.168.1.1' in another window)
+[09:41:29] ARP Request (who-has)
+who has 192.168.1.4? tell 192.168.1.1 sender: 192.168.1.1 (xx:xx:xx:xx:xx:xx) target: 192.168.1.4 (00:00:00:00:00:00) layers: Ether / ARP | size: 42 bytes
+[09:41:29] ARP Reply (is-at)
+192.168.1.4 is at xx:xx:xx:xx:xx:xx sender: 192.168.1.4 (xx:xx:xx:xx:xx:xx) target: 192.168.1.1 (xx:xx:xx:xx:xx:xx) layers: Ether / ARP size: 42 bytes
+[09:42:16] ARP Request (who-has)
+who has 192.168.1.4? tell 192.168.1.1 sender: 192.168.1.1 (xx:xx:xx:xx:xx:xx) target: 192.168.1.4 (00:00:00:00:00:00) layers: Ether / ARP size: 42 bytes
+[09:42:16] ARP Reply (is-at)
+192.168.1.4 is at xx:xx:xx:xx:xx:xx sender: 192.168.1.4 (xx:xx:xx:xx:xx:xx) target: 192.168.1.1 (xx:xx:xx:xx:xx:xx)
+layers: Ether / ARP size: 42 bytes
+[09:42:45] ARP Request (who-has)
+who has 192.168.1.4? tell 192.168.1.1 sender: 192.168.1.1 (xx:xx:xx:xx:xx:xx) target: 192.168.1.4 (00:00:00:00:00:00) layers: Ether / ARP size: 42 bytes
+[09:42:45] ARP Reply (is-at)
+192.168.1.4 is at xx:xx:xx:xx:xx:xx sender: 192.168.1.4 (xx:xx:xx:xx:xx:xx) target: 192.168.1.1 (xx:xx:xx:xx:xx:xx) layers: Ether / ARP size: 42 bytes
+Capture complete
