@@ -18,7 +18,6 @@ A Python network sniffer built with **Scapy** that captures live traffic and dis
 - Python 3.10+
 - [Scapy](https://scapy.net): `pip install -r requirements.txt`
 - **Windows:** [Npcap](https://npcap.com) (tick "WinPcap API-compatible mode")
-- **Linux/Mac:** run with `sudo`
 
 ## Usage
 
