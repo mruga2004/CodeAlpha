@@ -42,6 +42,4 @@ CodeAlpha_Internship/
 All tools and techniques here are for **educational purposes only**.
 Use them only on networks and systems you own or have permission to test.
 
-## Contact
 
-Your Name | [LinkedIn](https://linkedin.com/in/your-username) | your.email@example.com
