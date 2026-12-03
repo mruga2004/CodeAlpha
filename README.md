@@ -17,7 +17,7 @@ and a secure coding review, built to practice real-world security skills.
 | # | Task | Description | Tech | Link |
 |---|------|-------------|------|------|
 | 1 | Basic Network Sniffer | Captures and analyzes packets: IPs, protocols, ports, payloads | Python, Scapy | [Open](./Task1_NetworkSniffer) |
-| 2 | Phishing Awareness Training | Slides, real-world examples and an interactive quiz | PowerPoint, HTML | [Open](./Task2_PhishingAwareness) |
+| 2 | Phishing Awareness Training | Slides, real-world examples and an interactive quiz | PowerPoint, HTML | [Open](./Task2_PhishingAwarenessTraining) |
 | 3 | Secure Coding Review | Security audit with findings and fixes | Bandit, manual review | [Open](./Task3_SecureCodingReview) |
 
 ## Repository Structure
