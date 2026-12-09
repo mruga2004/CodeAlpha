@@ -1,0 +1,311 @@
+========================================================================
+
+TASK 3: SECURE CODING REVIEW — AUDIT & VERIFICATION LOGS
+
+Project: CodeAlpha Cyber Security Internship
+
+Date: 2026-12-09
+
+========================================================================
+
+
+
+------------------------------------------------------------------------
+
+1. BASELINE STATIC ANALYSIS (BEFORE REMEDIATION)
+
+Command: python -m bandit -r vulnerable_app.py -f txt
+
+------------------------------------------------------------------------
+
+[main]  INFO    profile include tests: None
+
+[main]  INFO    profile exclude tests: None
+
+[main]  INFO    cli include tests: None
+
+[main]  INFO    cli exclude tests: None
+
+[main]  INFO    running on Python 3.11.3
+
+Run started:2026-12-09 09:07:41.503613+00:00
+
+
+
+Test results:
+
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+
+   Severity: Low   Confidence: High
+
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+
+   Location: .\vulnerable_app.py:4:0
+
+3       import sqlite3
+
+4       import subprocess
+
+5       from flask import Flask, request
+
+
+
+--------------------------------------------------
+
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'super-secret-dev-key-123'
+
+   Severity: Low   Confidence: Medium
+
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+
+   Location: .\vulnerable_app.py:10:11
+
+9       # CWE-798: Hardcoded secret key
+
+10      app.config["SECRET_KEY"] = "super-secret-dev-key-123"
+
+11
+
+
+
+--------------------------------------------------
+
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+
+   Severity: Medium   Confidence: Low
+
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+
+   Location: .\vulnerable_app.py:38:12
+
+37          # CWE-89: SQL Injection via string interpolation
+
+38          query = f"SELECT id, username, role FROM users WHERE username = '{username}'"
+
+39          rows = conn.execute(query).fetchall()
+
+
+
+--------------------------------------------------
+
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True identified, security issue.
+
+   Severity: High   Confidence: High
+
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html
+
+   Location: .\vulnerable_app.py:48:13
+
+47          # CWE-78: OS Command Injection via shell=True
+
+48          output = subprocess.check_output(f"ping -c 1 {host}", shell=True, text=True)
+
+49          return {"output": output}
+
+
+
+--------------------------------------------------
+
+
+
+Code scanned:
+
+        Total lines of code: 44
+
+        Total lines skipped (#nosec): 0
+
+        Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+
+
+Run metrics:
+
+        Total issues (by severity):
+
+                Undefined: 0
+
+                Low: 2
+
+                Medium: 1
+
+                High: 1
+
+        Total issues (by confidence):
+
+                Undefined: 0
+
+                Low: 1
+
+                Medium: 1
+
+                High: 2
+
+Files skipped (0):
+
+
+
+
+
+------------------------------------------------------------------------
+
+2. POST-REMEDIATION STATIC ANALYSIS (AFTER REMEDIATION)
+
+Command: python -m bandit -r secure_app.py -f txt
+
+------------------------------------------------------------------------
+
+[main]  INFO    profile include tests: None
+
+[main]  INFO    profile exclude tests: None
+
+[main]  INFO    cli include tests: None
+
+[main]  INFO    cli exclude tests: None
+
+[main]  INFO    running on Python 3.11.3
+
+Run started:2026-12-09 09:09:45.952123+00:00
+
+
+
+Test results:
+
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+
+   Severity: Low   Confidence: High
+
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+
+   Location: .\secure_app.py:4:0
+
+3       import sqlite3
+
+4       import subprocess
+
+5       from flask import Flask, request
+
+
+
+--------------------------------------------------
+
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+
+   Severity: Low   Confidence: High
+
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+
+   Location: .\secure_app.py:47:11
+
+46              return {"error": "Invalid hostname or IP format"}, 400
+
+47          proc = subprocess.run(["ping", "-n", "1", host], capture_output=True, text=True, timeout=5, check=False)
+
+48          return {"returncode": proc.returncode, "output": proc.stdout}
+
+
+
+--------------------------------------------------
+
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+
+   Severity: Low   Confidence: High
+
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+
+   Location: .\secure_app.py:47:11
+
+46              return {"error": "Invalid hostname or IP format"}, 400
+
+47          proc = subprocess.run(["ping", "-n", "1", host], capture_output=True, text=True, timeout=5, check=False)
+
+48          return {"returncode": proc.returncode, "output": proc.stdout}
+
+
+
+--------------------------------------------------
+
+
+
+Code scanned:
+
+        Total lines of code: 54
+
+        Total lines skipped (#nosec): 0
+
+        Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+
+
+Run metrics:
+
+        Total issues (by severity):
+
+                Undefined: 0
+
+                Low: 3
+
+                Medium: 0
+
+                High: 0
+
+        Total issues (by confidence):
+
+                Undefined: 0
+
+                Low: 0
+
+                Medium: 0
+
+                High: 3
+
+Files skipped (0):
+
+
+
+
+
+------------------------------------------------------------------------
+
+3. FUNCTIONAL & SECURITY VERIFICATION TESTS
+
+Command: python -c "import secure_app as s; s.init_db(); c = s.app.test_client(); ..."
+
+------------------------------------------------------------------------
+
+alice: 200
+
+missing_user: {'users': []}
+
+doc: 200
+
+traversal: 400
+
+bad_ping: 400
+
+
+
+========================================================================
+
+SUMMARY:
+
+- High Severity Issues: 1 -> 0 (Resolved)
+
+- Medium Severity Issues: 1 -> 0 (Resolved)
+
+- Path Traversal & Command Injection Payloads: Blocked (HTTP 400)
+
+========================================================================
