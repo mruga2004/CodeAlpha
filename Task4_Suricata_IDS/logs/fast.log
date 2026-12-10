@@ -1,0 +1,9 @@
+12/09/2026-23:04:14.934428  [**] [1:1000001:1] LOCAL ICMP Ping Probe Detected [**] [Classification: (null)] [Priority: 3] {ICMP} 127.0.0.1:8 -> 127.0.0.1:0
+12/09/2026-23:04:15.959456  [**] [1:1000001:1] LOCAL ICMP Ping Probe Detected [**] [Classification: (null)] [Priority: 3] {ICMP} 127.0.0.1:8 -> 127.0.0.1:0
+12/09/2026-23:04:16.983515  [**] [1:1000001:1] LOCAL ICMP Ping Probe Detected [**] [Classification: (null)] [Priority: 3] {ICMP} 127.0.0.1:8 -> 127.0.0.1:0
+12/09/2026-23:04:17.101068  [**] [1:1000003:1] LOCAL Suspicious Test Domain DNS Query [**] [Classification: (null)] [Priority: 3] {UDP} 127.0.0.1:46737 -> 127.0.0.1:53
+12/09/2026-23:04:17.100772  [**] [1:1000003:1] LOCAL Suspicious Test Domain DNS Query [**] [Classification: (null)] [Priority: 3] {UDP} 127.0.0.1:53998 -> 127.0.0.1:53
+12/09/2026-23:04:17.100959  [**] [1:1000003:1] LOCAL Suspicious Test Domain DNS Query [**] [Classification: (null)] [Priority: 3] {UDP} 127.0.0.1:45339 -> 127.0.0.1:53
+12/09/2026-23:08:11.777678  [**] [1:1000003:1] LOCAL Suspicious Test Domain DNS Query [**] [Classification: (null)] [Priority: 3] {UDP} 127.0.0.1:36106 -> 127.0.0.1:53
+12/09/2026-23:08:11.777741  [**] [1:1000003:1] LOCAL Suspicious Test Domain DNS Query [**] [Classification: (null)] [Priority: 3] {UDP} 127.0.0.1:39298 -> 127.0.0.1:53
+12/09/2026-23:08:11.777528  [**] [1:1000003:1] LOCAL Suspicious Test Domain DNS Query [**] [Classification: (null)] [Priority: 3] {UDP} 127.0.0.1:58372 -> 127.0.0.1:53

@@ -1,0 +1,4 @@
+alert icmp any any -> any any (msg:"LOCAL ICMP Ping Probe Detected"; itype:8; sid:1000001; rev:1;)
+alert http any any -> any any (msg:"LOCAL Suspicious HTTP User-Agent (CodeAlphaIDS-Test)"; http.user_agent; content:"CodeAlphaIDS-Test"; nocase; sid:1000002; rev:1;)
+alert dns any any -> any any (msg:"LOCAL Suspicious Test Domain DNS Query"; dns.query; content:"suricata-test.local"; nocase; sid:1000003; rev:1;)
+alert tcp any any -> any 22 (msg:"LOCAL Multiple SSH Connection Attempts"; flow:to_server,established; threshold:type threshold, track by_src, count 5, seconds 30; sid:1000004; rev:1;)
